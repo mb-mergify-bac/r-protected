@@ -1,0 +1,13 @@
+queue_rules:
+  - name: default
+    queue_conditions:
+      - check-success=slow-build
+      - -label=hold
+    merge_conditions: []
+pull_request_rules:
+  - name: R-PROTECTED-CANARY-RULE-9
+    conditions:
+      - label=r-protected-canary-label-9
+    actions:
+      comment:
+        message: R-PROTECTED-CANARY-COMMENT-9
