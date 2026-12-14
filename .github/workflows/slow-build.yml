@@ -1,0 +1,15 @@
+name: slow-build
+on: pull_request
+jobs:
+  slow-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: wait
+        run: |
+          case "$GITHUB_HEAD_REF" in
+            long-*) s=3900 ;;
+            mid-*) s=1500 ;;
+            *) s=300 ;;
+          esac
+          echo "head=$GITHUB_HEAD_REF sleep=$s"
+          sleep "$s"
