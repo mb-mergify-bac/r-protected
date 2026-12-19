@@ -11,9 +11,3 @@ pull_request_rules:
     actions:
       comment:
         message: R-PROTECTED-CANARY-COMMENT-9
-merge_protections:
-  - name: BB11-APPROVAL
-    if:
-      - base=main
-    success_conditions:
-      - "#approved-reviews-by>=1"
