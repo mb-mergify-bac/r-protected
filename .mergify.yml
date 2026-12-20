@@ -3,7 +3,8 @@ queue_rules:
     queue_conditions:
       - check-success=slow-build
       - -label=hold
-    merge_conditions: []
+    merge_conditions:
+      - check-success=slow-build
 pull_request_rules:
   - name: R-PROTECTED-CANARY-RULE-9
     conditions:
